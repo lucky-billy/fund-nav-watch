@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>基金净值观察</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>基金净值观察</h1>
+          <p>查看已确认净值、盘中估算净值和近阶段波动。</p>
+        </div>
+        <div class="source">数据源：东方财富 / 天天基金公开数据</div>
+      </section>
+
+      <section class="controls">
+        <div class="searchBox">
+          <label for="keyword">基金代码或名称</label>
+          <input id="keyword" type="search" value="001186" autocomplete="off" />
+          <div id="suggestions" class="suggestions" hidden></div>
+        </div>
+        <div>
+          <label for="days">区间</label>
+          <select id="days">
+            <option value="30">近 30 个交易日</option>
+            <option value="90" selected>近 90 个交易日</option>
+            <option value="180">近 180 个交易日</option>
+            <option value="365">近 1 年</option>
+            <option value="720">近 2 年</option>
+          </select>
+        </div>
+        <button id="loadBtn" type="button">查询</button>
+        <button id="favoriteBtn" class="secondaryBtn" type="button">收藏</button>
+      </section>
+
+      <section class="status" id="status">输入基金代码或名称后查询。</section>
+
+      <section class="summary" aria-label="基金摘要">
+        <article class="metric">
+          <span>基金</span>
+          <strong id="fundName">-</strong>
+          <small id="fundCode">-</small>
+        </article>
+        <article class="metric">
+          <span>最新确认净值</span>
+          <strong id="lastNav">-</strong>
+          <small id="lastDate">-</small>
+        </article>
+        <article class="metric estimate">
+          <span>今日估算净值</span>
+          <strong id="estimateNav">-</strong>
+          <small id="estimateTime">交易时段内滚动更新</small>
+        </article>
+        <article class="metric">
+          <span>区间涨跌</span>
+          <strong id="rangeChange">-</strong>
+          <small id="rangeInfo">-</small>
+        </article>
+      </section>
+
+      <section class="watchPanel">
+        <div class="panelHead">
+          <div>
+            <h2>收藏列表</h2>
+            <p>点击基金即可切换到它的净值曲线。</p>
+          </div>
+          <button id="refreshWatchBtn" class="ghostBtn" type="button">刷新收藏净值</button>
+        </div>
+        <div id="watchList" class="watchList"></div>
+      </section>
+
+      <section class="chartPanel">
+        <div class="panelHead">
+          <div>
+            <h2>净值曲线</h2>
+            <p id="chartNote">单位净值走势</p>
+          </div>
+          <div class="legend">
+            <span><i class="lineNav"></i>已确认净值</span>
+            <span><i class="dotEstimate"></i>盘中估算</span>
+          </div>
+        </div>
+        <svg id="chart" viewBox="0 0 960 380" role="img" aria-label="基金净值曲线"></svg>
+      </section>
+
+      <section class="tablePanel">
+        <div class="panelHead">
+          <div>
+            <h2>历史净值</h2>
+            <p>基金公司确认后通常在交易日晚间更新。</p>
+          </div>
+        </div>
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>单位净值</th>
+                <th>日涨跌</th>
+                <th>申购</th>
+                <th>赎回</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: fund-nav-watch
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
